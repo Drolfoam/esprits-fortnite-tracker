@@ -1543,18 +1543,18 @@ function displaySpirits() {
       if (status === 2) card.classList.add("status-maitrise");
       if (status === 3) card.classList.add("status-perdu");
 
+      let imageHTML;
+         if (image) {
+          imageHTML = `<img class="variant-image" src="${image}" alt="${sprite.name} ${variantName}">`;
+           } else {
+            imageHTML = `<div class="fallback-image">👻</div>`;
+           }
+
       card.innerHTML = `
         ${imageHTML}
         <div class="variant-name">${variantName}</div>
         <div class="status">${getStatusName(status)}</div>
       `;
-
-  let imageHTML;
-      if (image) {
-        imageHTML = `<img class="variant-image" src="${image}" alt="${sprite.name} ${variantName}">`;
-      } else {
-        imageHTML = `<div class="fallback-image">👻</div>`;
-      }
 
   card.style.animationDelay = (index * 0.05) + "s";   
 
