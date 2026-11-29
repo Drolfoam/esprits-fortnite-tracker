@@ -1050,7 +1050,7 @@ tr:hover {
         <td>Légendaire</td>
         <td>Les dégâts de pioches sont augmentés, et un bonus de vitesse temporaire est accordé lorsque votre bouclier est détruit. Augmentation des dégâts de pioche et du bonus de vitesse à chaque gain de niveau !</td>
         <td>Normal, Chanceux, Maudit, Doré</td>
-        </tr>
+       </tr>
 
       <tr>
           <td>TADOR</td>
@@ -1114,9 +1114,7 @@ tr:hover {
         <tr>
           <td>NORMAL</td>
           <td>Apparence normale</td>
-          <td>
-            L'esprit normal sans capacité supplémentaire.
-          </td>
+          <td>L'esprit normal sans capacité supplémentaire.</td>
         </tr>
 
         <tr>
@@ -1550,6 +1548,13 @@ function displaySpirits() {
         <div class="variant-name">${variantName}</div>
         <div class="status">${getStatusName(status)}</div>
       `;
+
+  let imageHTML;
+      if (image) {
+        imageHTML = `<img class="variant-image" src="${image}" alt="${sprite.name} ${variantName}">`;
+      } else {
+        imageHTML = `<div class="fallback-image">👻</div>`;
+      }
 
   card.style.animationDelay = (index * 0.05) + "s";   
 
