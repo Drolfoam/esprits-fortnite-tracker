@@ -723,8 +723,8 @@ tr:hover {
 }
 
 .vc-fill-normal { background: #60A6FF; }
-.vc-fill-chanceux { background: #FF6B6B; }
-.vc-fill-maudit { background: #FF9E2C; }
+.vc-fill-infinité { background: #FF6B6B; }
+.vc-fill-réquiem { background: #FF9E2C; }
 
 .sidebar-title {
   text-align: center;
@@ -787,8 +787,8 @@ tr:hover {
   <h3>Variante</h3>
   <button class="filter-btn selected" data-filter="variant" data-value="toutes" onclick="setFilter('variant','toutes')">Toutes</button>
   <button class="filter-btn" data-filter="variant" data-value="Normal" onclick="setFilter('variant','Normal')">Normal</button>
-  <button class="filter-btn" data-filter="variant" data-value="Chanceux" onclick="setFilter('variant','Chanceux')">Chanceux</button>
-  <button class="filter-btn" data-filter="variant" data-value="Maudit" onclick="setFilter('variant','Maudit')">Maudit</button>
+  <button class="filter-btn" data-filter="variant" data-value="Chanceux" onclick="setFilter('variant','Infinité')">Infinité</button>
+  <button class="filter-btn" data-filter="variant" data-value="Maudit" onclick="setFilter('variant','Réquiem')">Réquiem</button>
 
   <h3>⚙️ Paramètres</h3>
 <button class="filter-btn" onclick="openSettings()">⚙️ Paramètres</button>      
@@ -1291,8 +1291,8 @@ function setFilter(type, value) {
 function updateVariantCounters() {
   const counters = {
     "Normal": { total: 0, collected: 0 },
-    "Chanceux": { total: 0, collected: 0 },
-    "Maudit": { total: 0, collected: 0 }
+    "Infinité": { total: 0, collected: 0 },
+    "Réquiem": { total: 0, collected: 0 }
   };
 
   spirits.forEach(sprite => {
@@ -1313,8 +1313,8 @@ function updateVariantCounters() {
 
   const colors = {
     "Normal": "vc-fill-normal",
-    "Chanceux": "vc-fill-chanceux",
-    "Maudit": "vc-fill-maudit"
+    "Infinité": "vc-fill-infinité",
+    "Réquiem": "vc-fill-réquiem"
   };
 
   Object.keys(counters).forEach(vName => {
@@ -1805,14 +1805,12 @@ async function exportImage() {
   const columns = [
     "Esprits",
     "Normal",
-    "Chanceux",
-    "Maudit",
-    "Doré"
+    "Infinité",
+    "Réquiem"
   ];
 
   const columnWidths = [
     500,
-    400,
     400,
     400,
     400
