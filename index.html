@@ -353,7 +353,6 @@ td:nth-child(5) {
 tr:hover {
   background: rgba(50,150,255,0.15);
 }
-    }
 
     .image-error {
   display: none;
@@ -787,8 +786,8 @@ tr:hover {
   <h3>Variante</h3>
   <button class="filter-btn selected" data-filter="variant" data-value="toutes" onclick="setFilter('variant','toutes')">Toutes</button>
   <button class="filter-btn" data-filter="variant" data-value="Normal" onclick="setFilter('variant','Normal')">Normal</button>
-  <button class="filter-btn" data-filter="variant" data-value="Chanceux" onclick="setFilter('variant','Infinité')">Infinité</button>
-  <button class="filter-btn" data-filter="variant" data-value="Maudit" onclick="setFilter('variant','Réquiem')">Réquiem</button>
+  <button class="filter-btn" data-filter="variant" data-value="Infinité" onclick="setFilter('variant','Infinité')">Infinité</button>
+  <button class="filter-btn" data-filter="variant" data-value="Réquiem" onclick="setFilter('variant','Réquiem')">Réquiem</button>
 
   <h3>⚙️ Paramètres</h3>
 <button class="filter-btn" onclick="openSettings()">⚙️ Paramètres</button>      
@@ -835,7 +834,7 @@ tr:hover {
   <div style="
   margin-top: 15px;
   text-align: center;
-  color: #00800;
+  color: #008000;
   font-size: 24px;
   font-weight: bold;
   text-shadow: 0 0 12px rgba(255, 0, 0, 0.7);
@@ -1026,13 +1025,6 @@ tr:hover {
         </tr>
 
         <tr>
-          <td>ARTY</td>
-          <td>Légendaire</td>
-          <td><b>Arsenal complet</b>Vous octroie des munitions à chaque gain de niveau ! Au niveau max, vous octroie des munitions à chaque élimination !</td>
-          <td>Normal, Infinité</td>
-        </tr>
-
-        <tr>
           <td>?</td>
           <td>Mythique</td>
           <td><b>?</b>?</td>
@@ -1202,7 +1194,7 @@ const spirits = [
 
   {
     name: "MEHDIVAL",
-    rarity: "Éique",
+    rarity: "Épique",
     variants: [
       ["Normal", "images/maddival_basic.webp"],
       ["Infinité", "images/maddival_infinite.webp"]
