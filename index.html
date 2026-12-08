@@ -839,7 +839,7 @@ tr:hover {
   font-weight: bold;
   text-shadow: 0 0 12px rgba(255, 0, 0, 0.7);
 ">
-  SITE FONCTIONNEL
+  MISE À JOUR
   </div>
 
   <div style="
@@ -1239,6 +1239,64 @@ const spirits = [
   },
 
   ]
+
+  /* ===== ANCIENS ESPRITS ===== */
+// ⚠️ À COMPLÉTER avec la liste exacte des esprits réintroduits
+// Ajoute chaque esprit avec ses variantes et le chemin de l'image
+const oldSpirits = [
+  // Exemple — remplace par la vraie liste :
+  // {
+  //   name: "NOM_ESPRIT",
+  //   rarity: "Rare",
+  //   variants: [
+  //     ["Normal", "images/xxx_basic.webp"],
+  //     ["Infinité", "images/xxx_infinite.webp"]
+  //   ]
+  // },
+];
+
+function showOldSpirits() {
+  let html = `<p style="color:#bcdcff;margin-bottom:15px;">
+    Esprits réintroduits dans Fortnite — marque-les comme sur le site principal.
+  </p>`;
+
+  if (oldSpirits.length === 0) {
+    html += `<p style="color:#ff9e2c;">⚠️ Liste à compléter dans le code (oldSpirits).</p>`;
+  }
+
+  oldSpirits.forEach(sprite => {
+    html += `<div style="margin-bottom:20px;">
+      <h3 style="color:#ffd000;margin-bottom:10px;border-left:4px solid #ffd000;padding-left:10px;">
+        ${sprite.name} <small style="color:#8caed8;">(${sprite.rarity})</small>
+      </h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">`;
+
+    sprite.variants.forEach(variant => {
+      const id = getId(sprite.name, variant[0]);
+      const status = getStatus(id);
+      const icon = status === 1 ? '🟢' : status === 2 ? '🟡' : status === 3 ? '🔴' : '⚪';
+      html += `<button onclick="clickOldSpirit('${id}')"
+        style="padding:10px 16px;border-radius:10px;border:1px solid rgba(100,180,255,0.3);
+        background:rgba(8,32,78,0.8);color:#fff;cursor:pointer;font-size:14px;">
+        ${icon} ${variant[0]}
+      </button>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  html += `<button onclick="closeResultModal()" style="margin-top:20px;background:#333;width:100%;">✖ Fermer</button>`;
+  openResultModal("Anciens Esprits Réintroduits", html);
+}
+
+function clickOldSpirit(id) {
+  let status = getStatus(id);
+  status++;
+  if (status > 3) status = 0;
+  collection[id] = status;
+  saveCollection();
+  showOldSpirits(); // rafraîchir le modal
+}   
 
   /*
 ====================================================
