@@ -945,7 +945,7 @@ tr:hover {
   <button onclick="getHuntTarget()">🎯 Mode Chasse</button>
   <button onclick="generateCode()">📋 Mon code</button>
   <button onclick="compareCollections()">⚔️ Comparer</button>
-  <button onclick="showOldSpirits()" class="gold">👻 Anciens Esprits</button>
+  <button onclick="toggleSpirits()" class="gold" id="toggleBtn">👻 Anciens Esprits</button>
 </div>   
 
 </section>
@@ -998,70 +998,70 @@ tr:hover {
         <tr>
           <td>MÉCANOU</td>
           <td>Rare</td>
-          <td><b>Blindage</b>Les véhicules que vous pilotez ont plus de PV et consomme moins de carburant. Le nombre de PV supplémentaires augmente à chacun de niveau !</td>
+          <td><b>Blindage :</b>Les véhicules que vous pilotez ont plus de PV et consomme moins de carburant. Le nombre de PV supplémentaires augmente à chacun de niveau !</td>
           <td>Normal, Infinité</td>
         </tr>
 
         <tr>
           <td>DR BOBO</td>
           <td>Rare</td>
-          <td><b>Premiers soins</b>Tous les effets de soin soignent désormais plus ! Le bonus augmente à chaque gain de niveau !</td>
+          <td><b>Premiers soins :</b>Tous les effets de soin soignent désormais plus ! Le bonus augmente à chaque gain de niveau !</td>
           <td>Normal, Infinité</td>
         </tr>
 
         <tr>
           <td>MISS MALICE</td>
           <td>Rare</td>
-          <td><b>Sagesse partagée</b>Les esprits dans votre inventaire reçoivent un pourcentage de l'EXP d'esprit que vous gagnez. Le pourcentage augmente à chaque gain de niveau.</td>
+          <td><b>Sagesse partagée :</b>Les esprits dans votre inventaire reçoivent un pourcentage de l'EXP d'esprit que vous gagnez. Le pourcentage augmente à chaque gain de niveau.</td>
           <td>Normal, Infinité</td>
         </tr>
 
         <tr>
           <td>DURRR</td>
           <td>Épique</td>
-          <td><b>5 fruits et légumes par jour</b>Chance de trouver de la nourriture en fouillant des contenants. La nourriture confère un bonus de soins ! Les chances augmentent à chaque gain de niveau !</td>
+          <td><b>5 fruits et légumes par jour :</b>Chance de trouver de la nourriture en fouillant des contenants. La nourriture confère un bonus de soins ! Les chances augmentent à chaque gain de niveau !</td>
           <td>Normal, Infinité</td>
         </tr>
 
         <tr>
           <td>MEHDIVAL</td>
           <td>Épique</td>
-          <td><b>Détermination du chevalier</b>Quand votre bouclier se brise, une mini bulle protectrice apparaît sur vous ! La durée de la bulle augmente à chaque gain de niveau !</td>
+          <td><b>Détermination du chevalier :</b>Quand votre bouclier se brise, une mini bulle protectrice apparaît sur vous ! La durée de la bulle augmente à chaque gain de niveau !</td>
           <td>Normal, Infinité</td>
         </tr>
 
         <tr>
           <td>BURDIES</td>
           <td>Épique</td>
-          <td><b>Collation partagée</b>Les alliés à proximité reçoivent une partie des soins de n'importe quel objet à usage unique de soin que vous utilisez. Le montant partagé augmente à chaque gain de niveau !</td>
+          <td><b>Collation partagée :</b>Les alliés à proximité reçoivent une partie des soins de n'importe quel objet à usage unique de soin que vous utilisez. Le montant partagé augmente à chaque gain de niveau !</td>
           <td>Normal, Infinité</td>
         </tr>
 
         <tr>
           <td>ROUBLARDE</td>
           <td>Légendaire</td>
-          <td><b>Infiltration silencieuse</b>Accroupissez-vous pendant quelques secondes pour bénéficier de l'effet Camouflage pendant une certaine durée. La durée augmente à chaque gain de niveau !</td>
+          <td><b>Infiltration silencieuse :</b>Accroupissez-vous pendant quelques secondes pour bénéficier de l'effet Camouflage pendant une certaine durée. La durée augmente à chaque gain de niveau !</td>
           <td>Normal, Infinité</td>
         </tr>
 
         <tr>
           <td>ARTY</td>
           <td>Légendaire</td>
-          <td><b>Arsenal complet</b>Vous octroie des munitions à chaque gain de niveau ! Au niveau max, vous octroie des munitions à chaque élimination !</td>
+          <td><b>Arsenal complet :</b>Vous octroie des munitions à chaque gain de niveau ! Au niveau max, vous octroie des munitions à chaque élimination !</td>
           <td>Normal, Infinité</td>
         </tr>
 
         <tr>
           <td>NOX</td>
           <td>Légendaire</td>
-          <td><b>Vitesse de Nox</b>Tous les délais de récupération et de rechargement sont réduits ! La réduction augmente à chaque gain de niveau !</td>
+          <td><b>Vitesse de Nox :</b>Tous les délais de récupération et de rechargement sont réduits ! La réduction augmente à chaque gain de niveau !</td>
           <td>Normal, Infinité, RÉQUIEM</td>
         </tr>
 
         <tr>
           <td>?</td>
           <td>Mythique</td>
-          <td><b>?</b>?</td>
+          <td><b>? :</b>?</td>
           <td>Normal, Infinité</td>
         </tr>
 
@@ -1275,62 +1275,87 @@ const spirits = [
   ]
 
   /* ===== ANCIENS ESPRITS ===== */
-// ⚠️ À COMPLÉTER avec la liste exacte des esprits réintroduits
-// Ajoute chaque esprit avec ses variantes et le chemin de l'image
 const oldSpirits = [
-  // Exemple — remplace par la vraie liste :
-  // {
-  //   name: "NOM_ESPRIT",
-  //   rarity: "Rare",
-  //   variants: [
-  //     ["Normal", "images/xxx_basic.webp"],
-  //     ["Infinité", "images/xxx_infinite.webp"]
-  //   ]
-  // },
+  {
+    name: "GHOST",
+    rarity: "Légendaire",
+    variants: [
+      ["Normal", "Oldimages/ghost_basic.webp"],
+      ["Candy", "Oldimages/ghost_candy.webp"],
+      ["Galaxie", "Oldimages/ghost_galaxy.webp"],
+      ["Or", "Oldimages/ghost_gold.webp"],
+      ["Holo", "Oldimages/ghost_holo.webp"]
+    ]
+  },
+  {
+    name: "PEELY",
+    rarity: "Épique",
+    variants: [
+      ["Normal", "Oldimages/peely_basic.webp"],
+      ["Candy", "Oldimages/peely_candy.webp"],
+      ["Galaxie", "Oldimages/peely_galaxy.webp"],
+      ["Or", "Oldimages/peely_gold.webp"],
+      ["Holo", "Oldimages/peely_holofoil.webp"]
+    ]
+  },
+  {
+    name: "WATER",
+    rarity: "Rare",
+    variants: [
+      ["Normal", "Oldimages/water_basic.webp"],
+      ["Candy", "Oldimages/water_candy.webp"],
+      ["Galaxie", "Oldimages/water_galaxy.webp"],
+      ["Gemme", "Oldimages/water_gem.webp"],
+      ["Or", "Oldimages/water_gold.webp"],
+      ["Holo", "Oldimages/water_holofoil.webp"],
+      ["Quack", "Oldimages/water_quack.webp"]
+    ]
+  }
 ];
 
-function showOldSpirits() {
-  let html = `<p style="color:#bcdcff;margin-bottom:15px;">
-    Esprits réintroduits dans Fortnite — marque-les comme sur le site principal.
-  </p>`;
+let showingOld = false;
 
-  if (oldSpirits.length === 0) {
-    html += `<p style="color:#ff9e2c;">⚠️ Liste à compléter dans le code (oldSpirits).</p>`;
+function toggleSpirits() {
+  const btn = document.getElementById("toggleBtn");
+  if (!showingOld) {
+    showingOld = true;
+    btn.textContent = "⚡ Esprits Actuels";
+    showOldSpirits();
+  } else {
+    showingOld = false;
+    btn.textContent = "👻 Anciens Esprits";
+    hideOldSpirits();
   }
-
-  oldSpirits.forEach(sprite => {
-    html += `<div style="margin-bottom:20px;">
-      <h3 style="color:#ffd000;margin-bottom:10px;border-left:4px solid #ffd000;padding-left:10px;">
-        ${sprite.name} <small style="color:#8caed8;">(${sprite.rarity})</small>
-      </h3>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">`;
-
-    sprite.variants.forEach(variant => {
-      const id = getId(sprite.name, variant[0]);
-      const status = getStatus(id);
-      const icon = status === 1 ? '🟢' : status === 2 ? '🟡' : status === 3 ? '🔴' : '⚪';
-      html += `<button onclick="clickOldSpirit('${id}')"
-        style="padding:10px 16px;border-radius:10px;border:1px solid rgba(100,180,255,0.3);
-        background:rgba(8,32,78,0.8);color:#fff;cursor:pointer;font-size:14px;">
-        ${icon} ${variant[0]}
-      </button>`;
-    });
-
-    html += `</div></div>`;
-  });
-
-  html += `<button onclick="closeResultModal()" style="margin-top:20px;background:#333;width:100%;">✖ Fermer</button>`;
-  openResultModal("Anciens Esprits Réintroduits", html);
 }
 
-function clickOldSpirit(id) {
-  let status = getStatus(id);
-  status++;
-  if (status > 3) status = 0;
-  collection[id] = status;
-  saveCollection();
-  showOldSpirits(); // rafraîchir le modal
-}   
+  // Tableau guide
+  const guide = document.createElement("section");
+  guide.className = "info-section";
+  guide.id = "oldGuideSection";
+  guide.innerHTML = `<h2>Guide des anciens esprits</h2>
+    <p class="info-description">Esprits originaux de Fortnite (Chapter 1).</p>
+    <div class="table-container"><table class="guide-table">
+      <thead><tr><th>Esprit</th><th>Rareté</th><th>Variantes</th></tr></thead>
+      <tbody>${oldSpirits.map(s => `<tr><td>${s.name}</td><td>${s.rarity}</td><td>${s.variants.map(v=>v[0]).join(", ")}</td></tr>`).join("")}</tbody>
+    </table></div>`;
+  container.appendChild(guide);
+
+  document.querySelectorAll(".variants-grid").forEach(g =>
+    g.style.gridTemplateColumns = `repeat(auto-fill, minmax(${settings.cardSize}px, 1fr))`
+  );
+}
+
+function hideOldSpirits() {
+  document.querySelectorAll(".info-section, .variants-info").forEach(el => {
+    if (el.id !== "oldGuideSection") el.style.display = "";
+  });
+  const old = document.getElementById("oldGuideSection");
+  if (old) old.remove();
+  displaySpirits();
+  updateStats();
+  updateRarityBars();
+  updateVariantCounters();
+}
 
   /*
 ====================================================
