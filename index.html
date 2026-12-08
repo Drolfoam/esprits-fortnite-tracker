@@ -1328,6 +1328,40 @@ function toggleSpirits() {
   }
 }
 
+  function showOldSpirits() {
+  const container = document.getElementById("spiritsContainer");
+  container.innerHTML = "";
+
+  document.querySelectorAll(".info-section, .variants-info").forEach(el => el.style.display = "none");
+
+  oldSpirits.forEach(sprite => {
+    const section = document.createElement("section");
+    section.className = "sprite-section";
+    section.innerHTML = `<h2 class="${getRarityClass(sprite.rarity)}">${sprite.name}</h2><div class="variants-grid"></div>`;
+    const grid = section.querySelector(".variants-grid");
+
+    sprite.variants.forEach((variant, i) => {
+      const vName = variant[0];
+      const image = variant[1];
+      const id = getId(sprite.name, vName);
+      const status = getStatus(id);
+
+      const card = document.createElement("div");
+      card.className = "variant-card";
+      if (status === 1) card.classList.add("status-obtenu");
+      if (status === 2) card.classList.add("status-maitrise");
+      if (status === 3) card.classList.add("status-perdu");
+
+      card.innerHTML = `${image ? `<img class="variant-image" src="${image}">` : `<div class="fallback-image">👻</div>`}
+        <div class="variant-name">${vName}</div>
+        <div class="status">${getStatusName(status)}</div>`;
+      card.addEventListener("click", () => clickVariant(id));
+      grid.appendChild(card);
+    });
+
+    container.appendChild(section);
+  });
+
   // Tableau guide
   const guide = document.createElement("section");
   guide.className = "info-section";
@@ -1343,7 +1377,7 @@ function toggleSpirits() {
   document.querySelectorAll(".variants-grid").forEach(g =>
     g.style.gridTemplateColumns = `repeat(auto-fill, minmax(${settings.cardSize}px, 1fr))`
   );
-}
+}   
 
 function hideOldSpirits() {
   document.querySelectorAll(".info-section, .variants-info").forEach(el => {
