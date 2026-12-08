@@ -1688,12 +1688,10 @@ function clickVariant(id) {
   status++;
   if (status > 3) status = 0;
 
-  // Sauvegarder l'ancien état pour détecter la complétion
   const oldStatus = getStatus(id);
   collection[id] = status;
   saveCollection();
 
-  // Vérifier si UN esprit est devenu complet (pas déjà complet)
   spirits.forEach(sprite => {
     const isComplete = sprite.variants.every(v => getStatus(getId(sprite.name, v[0])) !== 0);
     const wasComplete = sprite.variants.every(v => {
@@ -1704,12 +1702,16 @@ function clickVariant(id) {
     if (isComplete && !wasComplete) celebrate();
   });
 
-  displaySpirits();
+  if (showingOld) {
+    showOldSpirits();
+  } else {
+    displaySpirits();
+  }
+
   updateStats();
   updateRarityBars();
   updateVariantCounters();
 }   
-
 
 /*
 ====================================================
