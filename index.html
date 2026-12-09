@@ -1445,7 +1445,7 @@ function updateVariantCounters() {
     "Réquiem": { total: 0, collected: 0 }
   };
 
-  spirits.forEach(sprite => {
+  getActive().forEach(sprite => {
     sprite.variants.forEach(variant => {
       const vName = variant[0];
       if (counters[vName]) {
@@ -1484,7 +1484,6 @@ function updateVariantCounters() {
     `;
   });
 }
-  
 
 /*
 ====================================================
@@ -1492,35 +1491,30 @@ MODIFIER displaySpirits pour intégrer les filtres
 ====================================================
 */
 
-// Remplace ta fonction displaySpirits() par celle-ci :
 function displaySpirits() {
   const container = document.getElementById("spiritsContainer");
   const search = document.getElementById("search").value.toLowerCase();
 
   container.innerHTML = "";
 
-  spirits.forEach(sprite => {
+  getActive().forEach(sprite => {
 
-    // Filtre rareté
     if (currentFilters.rarity !== "toutes" && sprite.rarity !== currentFilters.rarity) {
       return;
     }
 
     const filteredVariants = sprite.variants.filter(variant => {
 
-      // Filtre recherche
       const matchesSearch =
         sprite.name.toLowerCase().includes(search) ||
         variant[0].toLowerCase().includes(search);
 
       if (!matchesSearch) return false;
 
-      // Filtre variante
       if (currentFilters.variant !== "toutes" && variant[0] !== currentFilters.variant) {
         return false;
       }
 
-      // Filtre statut
       const id = getId(sprite.name, variant[0]);
       const status = getStatus(id);
 
@@ -1546,7 +1540,7 @@ function displaySpirits() {
 
     const grid = section.querySelector(".variants-grid");
 
-    filteredVariants.forEach((variant, index) => {   
+    filteredVariants.forEach((variant, index) => {
       const variantName = variant[0];
       const image = variant[1];
       const id = getId(sprite.name, variantName);
@@ -1560,11 +1554,11 @@ function displaySpirits() {
       if (status === 3) card.classList.add("status-perdu");
 
       let imageHTML;
-         if (image) {
-          imageHTML = `<img class="variant-image" src="${image}" alt="${sprite.name} ${variantName}">`;
-           } else {
-            imageHTML = `<div class="fallback-image">👻</div>`;
-           }
+      if (image) {
+        imageHTML = `<img class="variant-image" src="${image}" alt="${sprite.name} ${variantName}">`;
+      } else {
+        imageHTML = `<div class="fallback-image">👻</div>`;
+      }
 
       card.innerHTML = `
         ${imageHTML}
@@ -1572,7 +1566,7 @@ function displaySpirits() {
         <div class="status">${getStatusName(status)}</div>
       `;
 
-  card.style.animationDelay = (index * 0.05) + "s";   
+      card.style.animationDelay = (index * 0.05) + "s";
 
       card.addEventListener("click", () => clickVariant(id));
       grid.appendChild(card);
@@ -1581,9 +1575,8 @@ function displaySpirits() {
     container.appendChild(section);
   });
 
-    document.querySelectorAll(".variants-grid").forEach(g => g.style.gridTemplateColumns = `repeat(auto-fill, minmax(${settings.cardSize}px, 1fr))`);   
-}   
-  
+  document.querySelectorAll(".variants-grid").forEach(g => g.style.gridTemplateColumns = `repeat(auto-fill, minmax(${settings.cardSize}px, 1fr))`);
+}
 
 /*
 ====================================================
@@ -1699,7 +1692,7 @@ function clickVariant(id) {
   collection[id] = status;
   saveCollection();
 
-  spirits.forEach(sprite => {
+  getActive().forEach(sprite => {
     const isComplete = sprite.variants.every(v => getStatus(getId(sprite.name, v[0])) !== 0);
     const wasComplete = sprite.variants.every(v => {
       const vid = getId(sprite.name, v[0]);
@@ -1709,12 +1702,7 @@ function clickVariant(id) {
     if (isComplete && !wasComplete) celebrate();
   });
 
-  if (showingOld) {
-    showOldSpirits();
-  } else {
-    displaySpirits();
-  }
-
+  refreshDisplay();
   updateStats();
   updateRarityBars();
   updateVariantCounters();
@@ -1746,15 +1734,11 @@ STATISTIQUES
 function updateStats() {
 
   let total = 0;
-
   let obtained = 0;
-
   let mastered = 0;
-
   let lost = 0;
 
-
-  spirits.forEach(
+  getActive().forEach(
     sprite => {
 
       sprite.variants.forEach(
@@ -1768,35 +1752,19 @@ function updateStats() {
               variant[0]
             );
 
-
           const status =
             getStatus(id);
 
-
-          if (
-            status === 1
-          ) {
-
+          if (status === 1) {
             obtained++;
-
           }
 
-
-          if (
-            status === 2
-          ) {
-
+          if (status === 2) {
             mastered++;
-
           }
 
-
-          if (
-            status === 3
-          ) {
-
+          if (status === 3) {
             lost++;
-
           }
 
         }
@@ -1805,91 +1773,33 @@ function updateStats() {
     }
   );
 
-
   const collected =
     obtained +
     mastered +
     lost;
 
-
   const progress =
     total === 0
-
       ? 0
-
       : Math.round(
-          (
-            collected /
-            total
-          ) * 100
+          (collected / total) * 100
         );
 
+  document.getElementById("obtainedCount").textContent = obtained;
+  document.getElementById("masteredCount").textContent = mastered;
+  document.getElementById("lostCount").textContent = lost;
+  document.getElementById("totalCount").textContent = total;
+  document.getElementById("progressText").textContent = collected + " / " + total;
+  document.getElementById("progressBar").style.width = progress + "%";
 
-  document.getElementById(
-    "obtainedCount"
-  ).textContent =
-    obtained;
-
-
-  document.getElementById(
-    "masteredCount"
-  ).textContent =
-    mastered;
-
-
-  document.getElementById(
-    "lostCount"
-  ).textContent =
-    lost;
-
-
-  document.getElementById(
-    "totalCount"
-  ).textContent =
-    total;
-
-
-  document.getElementById(
-    "progressText"
-  ).textContent =
-
-    collected +
-    " / " +
-    total;
-
-
-  document.getElementById(
-    "progressBar"
-  ).style.width =
-
-    progress +
-    "%";
-
-
-  if (
-    collected === total
-  ) {
-
-    document.getElementById(
-      "masterBadge"
-    ).style.display =
-      "block";
-
+  if (collected === total && total > 0) {
+    document.getElementById("masterBadge").style.display = "block";
+  } else {
+    document.getElementById("masterBadge").style.display = "none";
   }
 
-  else {
-
-    document.getElementById(
-      "masterBadge"
-    ).style.display =
-      "none";
-
-  }
-
-    updateRarityBars();   
-
-}
-
+  updateRarityBars();
+}   
 
 /*
 ====================================================
@@ -1904,30 +1814,17 @@ function resetCollection() {
       "Es-tu sûr de vouloir réinitialiser toute ta collection ?"
     );
 
-
-  if (
-    !confirmation
-  ) {
-
+  if (!confirmation) {
     return;
-
   }
 
-
   collection = {};
-
   saveCollection();
-
-  displaySpirits();
-
+  refreshDisplay();
   updateStats();
-
-  updateRarityBars();  
-
+  updateRarityBars();
   updateVariantCounters();
-
-}
-
+}   
 
 /*
 ====================================================
