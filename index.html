@@ -1878,9 +1878,9 @@ async function exportImage() {
   ====================================================
   */
 
-  const rows = [];
+    const rows = [];
 
-  spirits.forEach(sprite => {
+  getActive().forEach(sprite => {   
 
     const row = {
       name: sprite.name,
@@ -2116,10 +2116,10 @@ async function exportImage() {
   ====================================================
   */
 
-  let total = 0;
+    let total = 0;
   let collected = 0;
 
-  spirits.forEach(sprite => {
+  getActive().forEach(sprite => {   
 
     sprite.variants.forEach(variant => {
 
@@ -2845,7 +2845,7 @@ function generateCode() {
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   let letterIndex = 0;
 
-  spirits.forEach(sprite => {
+  getActive().forEach(sprite => {
     let spriteCode = letters[letterIndex] + " = ";
     sprite.variants.forEach(variant => {
       const s = getStatus(getId(sprite.name, variant[0]));
@@ -2873,7 +2873,7 @@ function generateCode() {
 function getHuntTarget() {
   const missing = [];
 
-  spirits.forEach(sprite => {
+  getActive().forEach(sprite => {
     sprite.variants.forEach(variant => {
       const id = getId(sprite.name, variant[0]);
       if (getStatus(id) === 0) {
@@ -2912,6 +2912,8 @@ function compareCollections() {
   const code2 = prompt("Colle le code de ton AMI :");
   if (!code1 || !code2) return;
 
+  const active = getActive();
+
   const parseCode = (code) => {
     const result = {};
     const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -2919,8 +2921,8 @@ function compareCollections() {
       const match = line.match(/^([A-Z])\s*=\s*(.+)$/);
       if (!match) return;
       const spriteIndex = letters.indexOf(match[1]);
-      if (spriteIndex >= spirits.length) return;
-      const sprite = spirits[spriteIndex];
+      if (spriteIndex >= active.length) return;
+      const sprite = active[spriteIndex];
       const symbols = match[2].trim().split(/\s+/);
       sprite.variants.forEach((variant, i) => {
         const s = symbols[i] === "O" ? 1 : symbols[i] === "M" ? 2 : symbols[i] === "P" ? 3 : 0;
@@ -2936,7 +2938,7 @@ function compareCollections() {
   let html = `<table style="width:100%;border-collapse:collapse;font-size:14px;">
     <tr style="background:#1265d8;color:#fff;"><th style="padding:10px;text-align:left;">Esprit</th><th style="padding:10px;">Toi</th><th style="padding:10px;">Ami</th><th style="padding:10px;">Trade</th></tr>`;
 
-  spirits.forEach(sprite => {
+  active.forEach(sprite => {
     sprite.variants.forEach(variant => {
       const id = getId(sprite.name, variant[0]);
       const s1 = coll1[id] || 0;
@@ -2960,7 +2962,7 @@ function compareCollections() {
 /* ===== BARRES PAR RARETÉ ===== */
 function updateRarityBars() {
   const byRarity = {};
-  spirits.forEach(sprite => {
+  getActive().forEach(sprite => {
     if (!byRarity[sprite.rarity]) byRarity[sprite.rarity] = { total: 0, collected: 0 };
     sprite.variants.forEach(variant => {
       byRarity[sprite.rarity].total++;
@@ -2985,7 +2987,7 @@ function updateRarityBars() {
   html += `</div>`;
   const container = document.getElementById("rarityProgress");
   if (container) container.innerHTML = html;
-}
+}   
 
 
 /* ===== CONFETTIS ===== */
