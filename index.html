@@ -1277,14 +1277,14 @@ const spirits = [
   /* ===== ANCIENS ESPRITS ===== */
 const oldSpirits = [
   {
-    name: "GHOST",
+    name: "FANTÔME",
     rarity: "Légendaire",
     variants: [
       ["Normal", "Oldimages/ghost_basic.webp"],
-      ["Candy", "Oldimages/ghost_candy.webp"],
+      ["Gélifié", "Oldimages/ghost_candy.webp"],
       ["Galaxie", "Oldimages/ghost_galaxy.webp"],
       ["Or", "Oldimages/ghost_gold.webp"],
-      ["Holo", "Oldimages/ghost_holo.webp"]
+      ["Holographique", "Oldimages/ghost_holo.webp"]
     ]
   },
   {
@@ -1292,28 +1292,36 @@ const oldSpirits = [
     rarity: "Épique",
     variants: [
       ["Normal", "Oldimages/peely_basic.webp"],
-      ["Candy", "Oldimages/peely_candy.webp"],
+      ["Gélifié", "Oldimages/peely_candy.webp"],
       ["Galaxie", "Oldimages/peely_galaxy.webp"],
       ["Or", "Oldimages/peely_gold.webp"],
-      ["Holo", "Oldimages/peely_holofoil.webp"]
+      ["Holographique", "Oldimages/peely_holofoil.webp"]
     ]
   },
   {
-    name: "WATER",
+    name: "EAU",
     rarity: "Rare",
     variants: [
       ["Normal", "Oldimages/water_basic.webp"],
-      ["Candy", "Oldimages/water_candy.webp"],
+      ["Gélifié", "Oldimages/water_candy.webp"],
       ["Galaxie", "Oldimages/water_galaxy.webp"],
       ["Gemme", "Oldimages/water_gem.webp"],
       ["Or", "Oldimages/water_gold.webp"],
-      ["Holo", "Oldimages/water_holofoil.webp"],
-      ["Quack", "Oldimages/water_quack.webp"]
+      ["Holographique", "Oldimages/water_holofoil.webp"],
+      ["Canardesque", "Oldimages/water_quack.webp"]
     ]
   }
 ];
 
 let showingOld = false;
+
+function getActive() {
+  return showingOld ? oldSpirits : spirits;
+}
+
+function refreshDisplay() {
+  if (showingOld) showOldSpirits(); else displaySpirits();
+}   
 
 function toggleSpirits() {
   const btn = document.getElementById("toggleBtn");
