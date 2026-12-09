@@ -956,7 +956,7 @@ tr:hover {
     type="text"
     id="search"
     placeholder="🔎 Rechercher un esprit ou une variante..."
-    oninput="displaySpirits()"
+    oninput="refreshDisplay()"   
   >
 
 </div>
@@ -1428,7 +1428,6 @@ function toggleSidebar() {
 function setFilter(type, value) {
   currentFilters[type] = value;
 
-  // Mettre à jour le bouton sélectionné
   document.querySelectorAll(`.filter-btn[data-filter="${type}"]`).forEach(btn => {
     btn.classList.remove("selected");
     if (btn.dataset.value === value) {
@@ -1436,8 +1435,8 @@ function setFilter(type, value) {
     }
   });
 
-  displaySpirits();
-}
+  refreshDisplay();
+}   
 
 function updateVariantCounters() {
   const counters = {
