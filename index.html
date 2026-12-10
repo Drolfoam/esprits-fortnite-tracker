@@ -1335,33 +1335,92 @@ function buildVariantFilters() {
 }   
 
 function toggleSpirits() {
+function toggleSpirits() {
   const btn = document.getElementById("toggleBtn");
-  if (!showingOld) {
-    showingOld = true;
-    btn.textContent = "⚡ Esprits Actuels";
-    currentFilters.variant = "toutes";
-    showOldSpirits();
-  } else {
-    showingOld = false;
-    btn.textContent = "👻 Anciens Esprits";
-    currentFilters.variant = "toutes";
-    hideOldSpirits();
-  }
-}   
+
+  showingOld = !showingOld;
+
+  btn.textContent = showingOld
+    ? "⚡ Esprits Actuels"
+    : "👻 Anciens Esprits";
+
+  // Réinitialiser uniquement la variante
+  currentFilters.variant = "toutes";
+
+  // Reconstruire immédiatement les filtres
+  refreshDisplay();
+
+  // Actualiser les compteurs
+  updateStats();
+  updateVariantCounters();
+}
 
   function showOldSpirits() {
   const container = document.getElementById("spiritsContainer");
+  const search = document.getElementById("search").value.toLowerCase();
+
   container.innerHTML = "";
 
-  document.querySelectorAll(".info-section, .variants-info").forEach(el => el.style.display = "none");
+  document.querySelectorAll(".info-section, .variants-info")
+    .forEach(el => el.style.display = "none");
 
   oldSpirits.forEach(sprite => {
+
+    // Filtre de rareté
+    if (
+      currentFilters.rarity !== "toutes" &&
+      sprite.rarity !== currentFilters.rarity
+    ) return;
+
+    // Filtrage des variantes
+    const filteredVariants = sprite.variants.filter(variant => {
+
+      const vName = variant[0];
+      const id = getId(sprite.name, vName);
+      const status = getStatus(id);
+
+      const matchesSearch =
+        sprite.name.toLowerCase().includes(search) ||
+        vName.toLowerCase().includes(search);
+
+      if (!matchesSearch) return false;
+
+      if (
+        currentFilters.variant !== "toutes" &&
+        vName !== currentFilters.variant
+      ) return false;
+
+      if (currentFilters.status === "manquants" && status !== 0)
+        return false;
+
+      if (currentFilters.status === "obtenu" && status !== 1)
+        return false;
+
+      if (currentFilters.status === "maitrise" && status !== 2)
+        return false;
+
+      if (currentFilters.status === "perdu" && status !== 3)
+        return false;
+
+      return true;
+    });
+
+    if (filteredVariants.length === 0) return;
+
     const section = document.createElement("section");
     section.className = "sprite-section";
-    section.innerHTML = `<h2 class="${getRarityClass(sprite.rarity)}">${sprite.name}</h2><div class="variants-grid"></div>`;
+
+    section.innerHTML = `
+      <h2 class="${getRarityClass(sprite.rarity)}">
+        ${sprite.name}
+      </h2>
+      <div class="variants-grid"></div>
+    `;
+
     const grid = section.querySelector(".variants-grid");
 
-    sprite.variants.forEach((variant, i) => {
+    filteredVariants.forEach((variant, index) => {
+
       const vName = variant[0];
       const image = variant[1];
       const id = getId(sprite.name, vName);
@@ -1369,36 +1428,65 @@ function toggleSpirits() {
 
       const card = document.createElement("div");
       card.className = "variant-card";
+
       if (status === 1) card.classList.add("status-obtenu");
       if (status === 2) card.classList.add("status-maitrise");
       if (status === 3) card.classList.add("status-perdu");
 
-      card.innerHTML = `${image ? `<img class="variant-image" src="${image}">` : `<div class="fallback-image">👻</div>`}
+      card.innerHTML = `
+        <img class="variant-image" src="${image}" alt="${sprite.name} ${vName}">
         <div class="variant-name">${vName}</div>
-        <div class="status">${getStatusName(status)}</div>`;
+        <div class="status">${getStatusName(status)}</div>
+      `;
+
+      card.style.animationDelay = (index * 0.05) + "s";
       card.addEventListener("click", () => clickVariant(id));
+
       grid.appendChild(card);
     });
 
     container.appendChild(section);
   });
 
-  // Tableau guide
+  // Tableau guide des anciens esprits
   const guide = document.createElement("section");
   guide.className = "info-section";
   guide.id = "oldGuideSection";
-  guide.innerHTML = `<h2>Guide des anciens esprits</h2>
-    <p class="info-description">Esprits originaux de Fortnite (Chapter 1).</p>
-    <div class="table-container"><table class="guide-table">
-      <thead><tr><th>Esprit</th><th>Rareté</th><th>Variantes</th></tr></thead>
-      <tbody>${oldSpirits.map(s => `<tr><td>${s.name}</td><td>${s.rarity}</td><td>${s.variants.map(v=>v[0]).join(", ")}</td></tr>`).join("")}</tbody>
-    </table></div>`;
+
+  guide.innerHTML = `
+    <h2>Guide des anciens esprits</h2>
+    <p class="info-description">
+      Esprits originaux de Fortnite (Chapter 1).
+    </p>
+    <div class="table-container">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Esprit</th>
+            <th>Rareté</th>
+            <th>Variantes</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${oldSpirits.map(s => `
+            <tr>
+              <td>${s.name}</td>
+              <td>${s.rarity}</td>
+              <td>${s.variants.map(v => v[0]).join(", ")}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+
   container.appendChild(guide);
 
-  document.querySelectorAll(".variants-grid").forEach(g =>
-    g.style.gridTemplateColumns = `repeat(auto-fill, minmax(${settings.cardSize}px, 1fr))`
-  );
-}   
+  document.querySelectorAll(".variants-grid").forEach(g => {
+    g.style.gridTemplateColumns =
+      `repeat(auto-fill, minmax(${settings.cardSize}px, 1fr))`;
+  });
+}
 
 function hideOldSpirits() {
   document.querySelectorAll(".info-section, .variants-info").forEach(el => {
