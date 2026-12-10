@@ -1317,8 +1317,22 @@ function getActive() {
 }
 
 function refreshDisplay() {
+
   buildVariantFilters();
-  if (showingOld) showOldSpirits(); else displaySpirits();
+
+  if (showingOld) {
+    showOldSpirits();
+  } else {
+
+    const oldGuide = document.getElementById("oldGuideSection");
+    if (oldGuide) oldGuide.remove();
+
+    document.querySelectorAll(".info-section, .variants-info")
+      .forEach(el => el.style.display = "");
+
+    displaySpirits();
+  }
+
 }
 
 function buildVariantFilters() {
@@ -1540,21 +1554,27 @@ function setFilter(type, value) {
 }   
 
 function updateVariantCounters() {
-  const counters = {
-    "Normal": { total: 0, collected: 0 },
-    "Infinité": { total: 0, collected: 0 },
-    "Réquiem": { total: 0, collected: 0 }
-  };
+
+  const counters = {};
 
   getActive().forEach(sprite => {
     sprite.variants.forEach(variant => {
+
       const vName = variant[0];
-      if (counters[vName]) {
-        counters[vName].total++;
-        const id = getId(sprite.name, vName);
-        if (getStatus(id) !== 0) {
-          counters[vName].collected++;
-        }
+
+      if (!counters[vName]) {
+        counters[vName] = {
+          total: 0,
+          collected: 0
+        };
+      }
+
+      counters[vName].total++;
+
+      const id = getId(sprite.name, vName);
+
+      if (getStatus(id) !== 0) {
+        counters[vName].collected++;
       }
     });
   });
@@ -1562,25 +1582,24 @@ function updateVariantCounters() {
   const container = document.getElementById("variantCounters");
   container.innerHTML = "";
 
-  const colors = {
-    "Normal": "vc-fill-normal",
-    "Infinité": "vc-fill-infinité",
-    "Réquiem": "vc-fill-réquiem"
-  };
+  Object.entries(counters).forEach(([vName, c]) => {
 
-  Object.keys(counters).forEach(vName => {
-    const c = counters[vName];
-    const pct = c.total > 0 ? Math.round((c.collected / c.total) * 100) : 0;
+    const pct = c.total > 0
+      ? Math.round((c.collected / c.total) * 100)
+      : 0;
 
     container.innerHTML += `
       <div class="variant-counter">
         <div style="flex:1">
           <div class="vc-name">${vName}</div>
           <div class="vc-bar">
-            <div class="vc-fill ${colors[vName]}" style="width:${pct}%"></div>
+            <div class="vc-fill vc-fill-normal"
+                 style="width:${pct}%"></div>
           </div>
         </div>
-        <div class="vc-count">${c.collected}/${c.total}</div>
+        <div class="vc-count">
+          ${c.collected}/${c.total}
+        </div>
       </div>
     `;
   });
