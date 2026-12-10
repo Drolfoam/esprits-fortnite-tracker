@@ -825,12 +825,9 @@ tr:hover {
   <button class="filter-btn" data-filter="rarity" data-value="Légendaire" onclick="setFilter('rarity','Légendaire')">Légendaire</button>
   <button class="filter-btn" data-filter="rarity" data-value="Mythique" onclick="setFilter('rarity','Mythique')">Mythique</button>
 
-  <h3>Variante</h3>
-  <button class="filter-btn selected" data-filter="variant" data-value="toutes" onclick="setFilter('variant','toutes')">Toutes</button>
-  <button class="filter-btn" data-filter="variant" data-value="Normal" onclick="setFilter('variant','Normal')">Normal</button>
-  <button class="filter-btn" data-filter="variant" data-value="Infinité" onclick="setFilter('variant','Infinité')">Infinité</button>
-  <button class="filter-btn" data-filter="variant" data-value="Réquiem" onclick="setFilter('variant','Réquiem')">Réquiem</button>
-
+    <h3>Variante</h3>
+  <div id="variantFilters"></div>   
+  
   <h3>⚙️ Paramètres</h3>
 <button class="filter-btn" onclick="openSettings()">⚙️ Paramètres</button>      
 
@@ -1320,7 +1317,21 @@ function getActive() {
 }
 
 function refreshDisplay() {
+  buildVariantFilters();
   if (showingOld) showOldSpirits(); else displaySpirits();
+}
+
+function buildVariantFilters() {
+  const container = document.getElementById("variantFilters");
+  const variants = new Set();
+  getActive().forEach(sprite => {
+    sprite.variants.forEach(v => variants.add(v[0]));
+  });
+  let html = `<button class="filter-btn ${currentFilters.variant === 'toutes' ? 'selected' : ''}" data-filter="variant" data-value="toutes" onclick="setFilter('variant','toutes')">Toutes</button>`;
+  variants.forEach(v => {
+    html += `<button class="filter-btn ${currentFilters.variant === v ? 'selected' : ''}" data-filter="variant" data-value="${v}" onclick="setFilter('variant','${v}')">${v}</button>`;
+  });
+  container.innerHTML = html;
 }   
 
 function toggleSpirits() {
@@ -1328,13 +1339,15 @@ function toggleSpirits() {
   if (!showingOld) {
     showingOld = true;
     btn.textContent = "⚡ Esprits Actuels";
+    currentFilters.variant = "toutes";
     showOldSpirits();
   } else {
     showingOld = false;
     btn.textContent = "👻 Anciens Esprits";
+    currentFilters.variant = "toutes";
     hideOldSpirits();
   }
-}
+}   
 
   function showOldSpirits() {
   const container = document.getElementById("spiritsContainer");
@@ -3310,8 +3323,9 @@ celebrate = function() {
 
 /* ===== LANCER ===== */
 initSettings();
-displaySpirits();
+refreshDisplay();
 updateStats();
+buildVariantFilters();   
 
 </script>
 </body>
