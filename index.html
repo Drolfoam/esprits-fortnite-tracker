@@ -1970,19 +1970,24 @@ async function exportImage() {
   ====================================================
   */
 
-  const columns = [
-    "Esprits",
-    "Normal",
-    "Infinité",
-    "Réquiem"
-  ];
+// Récupération des esprits de la collection active
+const activeSpirits = getActive();
 
-  const columnWidths = [
-    500,
-    400,
-    400,
-    400
-  ];
+// Récupération automatique de toutes les variantes
+const variantColumns = [
+  ...new Set(
+    activeSpirits.flatMap(sprite =>
+      sprite.variants.map(variant => variant[0])
+    )
+  )
+];
+
+const columns = ["Esprits", ...variantColumns];
+
+const columnWidths = [
+  500,
+  ...variantColumns.map(() => 400)
+];
 
   const totalWidth =
     columnWidths.reduce(
@@ -1999,7 +2004,7 @@ async function exportImage() {
 
     const rows = [];
 
-  getActive().forEach(sprite => {   
+  activeSpirits.forEach(sprite => {   
 
     const row = {
       name: sprite.name,
@@ -2238,7 +2243,7 @@ async function exportImage() {
     let total = 0;
   let collected = 0;
 
-  getActive().forEach(sprite => {   
+  activeSpirits.forEach(sprite => {   
 
     sprite.variants.forEach(variant => {
 
