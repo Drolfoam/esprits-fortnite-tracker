@@ -971,10 +971,10 @@ SITE FONCTIONNEL
 
   <section class="info-section">
 
-  <h2>Guide des sprites Fortnite</h2>
+  <h2>Guide des esprits</h2>
 
   <p class="info-description">
-    Tous les sprites, leur rareté, leur capacité, où les trouver et leurs variantes.
+    Tous les esprits, leur rareté, leur capacité et leur(s) variantes.
   </p>
 
   <div class="table-container">
@@ -1075,8 +1075,7 @@ SITE FONCTIONNEL
   <h2>LES VARIANTES DES ESPRITS EXPLIQUÉES</h2>
 
   <p class="variants-description">
-    Découvre les différentes variantes des esprits Fortnite
-    et leurs capacités.
+    Découvre les différentes variantes des esprits et leurs capacités.
   </p>
 
   <div class="table-container">
@@ -1273,28 +1272,7 @@ const spirits = [
 
   /* ===== ANCIENS ESPRITS ===== */
 const oldSpirits = [
-  {
-    name: "FANTÔME",
-    rarity: "Légendaire",
-    variants: [
-      ["Normal", "Oldimages/ghost_basic.webp"],
-      ["Gélifié", "Oldimages/ghost_candy.webp"],
-      ["Galaxie", "Oldimages/ghost_galaxy.webp"],
-      ["Or", "Oldimages/ghost_gold.webp"],
-      ["Holographique", "Oldimages/ghost_holo.webp"]
-    ]
-  },
-  {
-    name: "PEELY",
-    rarity: "Épique",
-    variants: [
-      ["Normal", "Oldimages/peely_basic.webp"],
-      ["Gélifié", "Oldimages/peely_candy.webp"],
-      ["Galaxie", "Oldimages/peely_galaxy.webp"],
-      ["Or", "Oldimages/peely_gold.webp"],
-      ["Holographique", "Oldimages/peely_holofoil.webp"]
-    ]
-  },
+
   {
     name: "EAU",
     rarity: "Rare",
@@ -1308,6 +1286,30 @@ const oldSpirits = [
       ["Canardesque", "Oldimages/water_quack.webp"]
     ]
   }
+
+  {
+    name: "PEELY",
+    rarity: "Épique",
+    variants: [
+      ["Normal", "Oldimages/peely_basic.webp"],
+      ["Gélifié", "Oldimages/peely_candy.webp"],
+      ["Galaxie", "Oldimages/peely_galaxy.webp"],
+      ["Or", "Oldimages/peely_gold.webp"],
+      ["Holographique", "Oldimages/peely_holofoil.webp"]
+    ]
+  },
+  
+  {
+    name: "FANTÔME",
+    rarity: "Légendaire",
+    variants: [
+      ["Normal", "Oldimages/ghost_basic.webp"],
+      ["Gélifié", "Oldimages/ghost_candy.webp"],
+      ["Galaxie", "Oldimages/ghost_galaxy.webp"],
+      ["Or", "Oldimages/ghost_gold.webp"],
+      ["Holographique", "Oldimages/ghost_holo.webp"]
+    ]
+  },
 ];
 
 let showingOld = false;
@@ -1467,9 +1469,9 @@ function toggleSpirits() {
   guide.id = "oldGuideSection";
 
   guide.innerHTML = `
-    <h2>Guide des anciens esprits</h2>
+    <h2>Guide des esprits réintroduits</h2>
     <p class="info-description">
-      Esprits originaux de Fortnite (Chapter 1).
+      Tous les esprits réintroduits, leur rareté, leur capacité et leur(s) variantes
     </p>
     <div class="table-container">
       <table class="guide-table">
@@ -1503,9 +1505,9 @@ function toggleSpirits() {
   variantsTable.id = "oldVariantsSection";
 
   variantsTable.innerHTML = `
-    <h2>Les variantes des anciens esprits expliquées</h2>
+    <h2>Les variantes des esprits réintroduits expliquées</h2>
     <p class="variants-description">
-      Découvre les différentes variantes des anciens esprits Fortnite.
+      Découvre les différentes variantes des esprits réintroduits et leurs capacités.
     </p>
     <div class="table-container">
       <table class="guide-table">
@@ -1524,33 +1526,33 @@ function toggleSpirits() {
           </tr>
           <tr>
             <td>GÉLIFIÉ</td>
-            <td>Apparence sucrée / bonbon</td>
-            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+            <td>Apparence verte et rose</td>
+            <td>Plus tard</td>
           </tr>
           <tr>
             <td>GALAXIE</td>
-            <td>Apparence galactique / étoiles</td>
-            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+            <td>Apparence violette galactique</td>
+            <td>Plus tard</td>
           </tr>
           <tr>
             <td>OR</td>
             <td>Apparence dorée</td>
-            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+            <td>Plus tard</td>
           </tr>
           <tr>
             <td>HOLOGRAPHIQUE</td>
-            <td>Apparence irisée / holo</td>
-            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+            <td>Apparence claire holographique</td>
+            <td>Plus tard</td>
           </tr>
           <tr>
             <td>GEMME</td>
-            <td>Apparence gemme / cristal</td>
-            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+            <td>Apparence de gemme blanche</td>
+            <td>Plus tard</td>
           </tr>
           <tr>
             <td>CANARDESCHE</td>
-            <td>Apparence canard</td>
-            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+            <td>Apparence orange</td>
+            <td>Plus tard</td>
           </tr>
         </tbody>
       </table>
