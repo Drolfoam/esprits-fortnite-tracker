@@ -1497,6 +1497,68 @@ function toggleSpirits() {
 
   container.appendChild(guide);   
 
+      // Tableau variantes des anciens esprits
+  const variantsTable = document.createElement("section");
+  variantsTable.className = "variants-info";
+  variantsTable.id = "oldVariantsSection";
+
+  variantsTable.innerHTML = `
+    <h2>Les variantes des anciens esprits expliquées</h2>
+    <p class="variants-description">
+      Découvre les différentes variantes des anciens esprits Fortnite.
+    </p>
+    <div class="table-container">
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Variante</th>
+            <th>Apparence</th>
+            <th>Explication</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>NORMAL</td>
+            <td>Apparence normale</td>
+            <td>L'esprit normal sans capacité supplémentaire.</td>
+          </tr>
+          <tr>
+            <td>GÉLIFIÉ</td>
+            <td>Apparence sucrée / bonbon</td>
+            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+          </tr>
+          <tr>
+            <td>GALAXIE</td>
+            <td>Apparence galactique / étoiles</td>
+            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+          </tr>
+          <tr>
+            <td>OR</td>
+            <td>Apparence dorée</td>
+            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+          </tr>
+          <tr>
+            <td>HOLOGRAPHIQUE</td>
+            <td>Apparence irisée / holo</td>
+            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+          </tr>
+          <tr>
+            <td>GEMME</td>
+            <td>Apparence gemme / cristal</td>
+            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+          </tr>
+          <tr>
+            <td>CANARDESCHE</td>
+            <td>Apparence canard</td>
+            <td>Variantes cosmétiques de l'esprit, sans effet gameplay.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  container.appendChild(variantsTable);   
+
   document.querySelectorAll(".variants-grid").forEach(g => {
     g.style.gridTemplateColumns =
       `repeat(auto-fill, minmax(${settings.cardSize}px, 1fr))`;
@@ -1505,15 +1567,18 @@ function toggleSpirits() {
 
 function hideOldSpirits() {
   document.querySelectorAll(".info-section, .variants-info").forEach(el => {
-    if (el.id !== "oldGuideSection") el.style.display = "";
+    if (el.id !== "oldGuideSection" && el.id !== "oldVariantsSection")
+      el.style.display = "";
   });
   const old = document.getElementById("oldGuideSection");
   if (old) old.remove();
+  const oldV = document.getElementById("oldVariantsSection");
+  if (oldV) oldV.remove();
   displaySpirits();
   updateStats();
   updateRarityBars();
   updateVariantCounters();
-}
+}   
 
   /*
 ====================================================
