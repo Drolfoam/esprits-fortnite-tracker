@@ -1355,7 +1355,7 @@ function toggleSpirits() {
 
   btn.textContent = showingOld
     ? "⚡ Esprits Actuels"
-    : "👻 Anciens Esprits";
+    : "👻 Esprits Réintroduits";
 
   // Réinitialiser uniquement la variante
   currentFilters.variant = "toutes";
@@ -1461,7 +1461,7 @@ function toggleSpirits() {
     container.appendChild(section);
   });
 
-  // Tableau guide des anciens esprits
+    // Tableau guide des anciens esprits
   const guide = document.createElement("section");
   guide.className = "info-section";
   guide.id = "oldGuideSection";
@@ -1477,6 +1477,7 @@ function toggleSpirits() {
           <tr>
             <th>Esprit</th>
             <th>Rareté</th>
+            <th>Capacité</th>
             <th>Variantes</th>
           </tr>
         </thead>
@@ -1485,6 +1486,7 @@ function toggleSpirits() {
             <tr>
               <td>${s.name}</td>
               <td>${s.rarity}</td>
+              <td>${s.capacity}</td>
               <td>${s.variants.map(v => v[0]).join(", ")}</td>
             </tr>
           `).join("")}
@@ -1493,7 +1495,7 @@ function toggleSpirits() {
     </div>
   `;
 
-  container.appendChild(guide);
+  container.appendChild(guide);   
 
   document.querySelectorAll(".variants-grid").forEach(g => {
     g.style.gridTemplateColumns =
