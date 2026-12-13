@@ -1167,6 +1167,20 @@ MISE À JOUR
   </div>
 </div>   
 
+  <!-- Modal Export -->
+<div class="modal-overlay" id="exportModal" onclick="if(event.target===this)closeExportModal()">
+  <div class="modal">
+    <h2>📸 Exporter</h2>
+    <p style="color:#bcdcff;margin-bottom:20px;">Choisis quelle collection exporter :</p>
+    <div class="btn-row" style="flex-direction:column;gap:12px;">
+      <button onclick="doExport('actuels')" style="width:100%;">⚡ Esprits Actuels</button>
+      <button onclick="doExport('reintroduits')" style="width:100%;">👻 Esprits Réintroduits</button>
+      <button onclick="doExport('tout')" style="width:100%;background:linear-gradient(135deg,#f39c12,#d35400);">📦 Tout</button>
+    </div>
+    <button onclick="closeExportModal()" class="close-btn">✖ Fermer</button>
+  </div>
+</div>   
+
 <script>
 
 /*
@@ -2086,7 +2100,7 @@ EXPORTER LA COLLECTION EN IMAGE
 ====================================================
 */
 
-async function exportImage() {
+async function exportImage(mode = "actuels") {   
 
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
@@ -2119,7 +2133,7 @@ function doExport(mode) {
   */
 
 // Récupération des esprits de la collection active
-const activeSpirits = getActive();
+const activeSpirits = mode === "reintroduits" ? oldSpirits : mode === "tout" ? [...spirits, ...oldSpirits] : spirits;   
 
 // Récupération automatique de toutes les variantes
 const variantColumns = [
