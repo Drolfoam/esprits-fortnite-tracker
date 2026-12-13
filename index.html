@@ -1271,11 +1271,13 @@ const spirits = [
   ]
 
   /* ===== ANCIENS ESPRITS ===== */
+
 const oldSpirits = [
 
   {
     name: "EAU",
     rarity: "Rare",
+    capacity: "<b>Hydratation :</b>Les effets de soin soignent un peu plus. Le bonus augmente à chaque gain de niveau !",
     variants: [
       ["Normal", "Oldimages/water_basic.webp"],
       ["Or", "Oldimages/water_gold.webp"],
@@ -1290,6 +1292,7 @@ const oldSpirits = [
   {
     name: "AIR",
     rarity: "Rare",
+    capacity: "<b>Respiration :</b>Vous pouvez courir un peu plus vite. La vitesse augmente à chaque gain de niveau !",
     variants: [
       ["Normal", "Oldimages/air_basic.webp"],
       ["Or", "Oldimages/air_gold.webp"],
@@ -1302,6 +1305,7 @@ const oldSpirits = [
   {
     name: "PEELY",
     rarity: "Épique",
+    capacity: "<b>Éclat de banane :</b>Chance de trouver des bandages en fouillant des contenants. La chance augmente à chaque gain de niveau !",
     variants: [
       ["Normal", "Oldimages/peely_basic.webp"],
       ["Or", "Oldimages/peely_gold.webp"],
@@ -1314,6 +1318,7 @@ const oldSpirits = [
   {
     name: "AURA",
     rarity: "Épique",
+    capacity: "<b>Champi des bois :</b>Les champis soignent plus. Le bonus augmente à chaque gain de niveau !",
     variants: [
       ["Normal", "Oldimages/drifter_basic.webp"],
       ["Or", "Oldimages/drifter_gold.webp"],
@@ -1323,10 +1328,11 @@ const oldSpirits = [
       ["Holographique", "Oldimages/drifter_holofoil.webp"]
     ]
   },
-  
+
   {
     name: "FANTÔME",
     rarity: "Légendaire",
+    capacity: "<b>Esprit vif :</b>Vous êtes plus difficile à repérer. L'effet augmente à chaque gain de niveau !",
     variants: [
       ["Normal", "Oldimages/seven_basic.webp"],
       ["Or", "Oldimages/seven_gold.webp"],
@@ -1337,8 +1343,9 @@ const oldSpirits = [
   },
 
   {
-      name: "SEPT",
+    name: "SEPT",
     rarity: "Légendaire",
+    capacity: "<b>Chance de Sept :</b>Chance de trouver des objets rares en fouillant. La chance augmente à chaque gain de niveau !",
     variants: [
       ["Normal", "Oldimages/seven_basic.webp"],
       ["Or", "Oldimages/seven_gold.webp"],
@@ -1349,8 +1356,9 @@ const oldSpirits = [
   },
 
   {
-      name: "POINT ZÉRO",
+    name: "POINT ZÉRO",
     rarity: "Mythique",
+    capacity: "<b>Point Zéro :</b>Vous obtenez passivement de la poussière spirituelle. Le montant augmente à chaque gain de niveau !",
     variants: [
       ["Normal", "Oldimages/zeropoint_basic.webp"],
       ["Or", "Oldimages/zeropoint_gold.webp"],
@@ -1362,8 +1370,8 @@ const oldSpirits = [
       ["Canardesque", "Oldimages/zeropoint_quack.webp"]
     ]
   }
-];
-
+];   
+  
 let showingOld = false;
 
 function getActive() {
