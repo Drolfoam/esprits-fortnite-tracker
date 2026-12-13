@@ -880,7 +880,7 @@ tr:hover {
 ">
   
   </div>
-SITE FONCTIONNEL
+MISE À JOUR
   <div style="
   margin-top: 8px;
   text-align: center;
@@ -932,7 +932,7 @@ SITE FONCTIONNEL
   <div id="rarityProgress"></div>   
 
   <div class="actions">
-  <button onclick="exportImage()">📸 Exporter</button>
+  <button onclick="openExportModal()">📸 Exporter</button>
   <button onclick="resetCollection()" class="danger">🗑️ Réinitialiser</button>
   <a href="https://discord.gg/CaBMys2m7G" target="_blank" class="discord-button" aria-label="Discord">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -2098,6 +2098,19 @@ async function exportImage() {
   const headerHeight = 100;
   const rowHeight = 135;
   const footerHeight = 110;
+
+      function openExportModal() {
+  document.getElementById("exportModal").classList.add("active");
+}
+
+function closeExportModal() {
+  document.getElementById("exportModal").classList.remove("active");
+}
+
+function doExport(mode) {
+  closeExportModal();
+  exportImage(mode);
+}   
 
   /*
   ====================================================
