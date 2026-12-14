@@ -2100,6 +2100,19 @@ EXPORTER LA COLLECTION EN IMAGE
 ====================================================
 */
 
+  function openExportModal() {
+  document.getElementById("exportModal").classList.add("active");
+}
+
+function closeExportModal() {
+  document.getElementById("exportModal").classList.remove("active");
+}
+
+function doExport(mode) {
+  closeExportModal();
+  exportImage(mode);
+}   
+
 async function exportImage(mode = "actuels") {   
 
   const canvas = document.createElement("canvas");
@@ -2112,19 +2125,6 @@ async function exportImage(mode = "actuels") {
   const headerHeight = 100;
   const rowHeight = 135;
   const footerHeight = 110;
-
-      function openExportModal() {
-  document.getElementById("exportModal").classList.add("active");
-}
-
-function closeExportModal() {
-  document.getElementById("exportModal").classList.remove("active");
-}
-
-function doExport(mode) {
-  closeExportModal();
-  exportImage(mode);
-}   
 
   /*
   ====================================================
