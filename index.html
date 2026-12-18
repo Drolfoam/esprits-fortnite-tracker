@@ -1014,6 +1014,13 @@ SITE FONCTIONNEL
         </tr>
 
         <tr>
+          <td>PEPP</td>
+          <td>Rare</td>
+          <td><b>? :</b>?</td>
+          <td>Normal, Infinité</td>
+        </tr>
+
+        <tr>
           <td>DURRR</td>
           <td>Épique</td>
           <td><b>5 fruits et légumes par jour :</b>Chance de trouver de la nourriture en fouillant des contenants. La nourriture confère un bonus de soins ! Les chances augmentent à chaque gain de niveau !</td>
@@ -1035,6 +1042,13 @@ SITE FONCTIONNEL
         </tr>
 
         <tr>
+          <td>POMPOM</td>
+          <td>Épique</td>
+          <td><b>? :</b><td>?</td>
+          <td>Normal, Infinité</td>
+        </tr>
+
+        <tr>
           <td>ROUBLARDE</td>
           <td>Légendaire</td>
           <td><b>Infiltration silencieuse :</b>Accroupissez-vous pendant quelques secondes pour bénéficier de l'effet Camouflage pendant une certaine durée. La durée augmente à chaque gain de niveau !</td>
@@ -1052,15 +1066,28 @@ SITE FONCTIONNEL
           <td>NOX</td>
           <td>Légendaire</td>
           <td><b>Vitesse de Nox :</b>Tous les délais de récupération et de rechargement sont réduits ! La réduction augmente à chaque gain de niveau !</td>
-          <td>Normal, Infinité, Requiem</td>
+          <td>Normal Gelé, Requiem</td>
         </tr>
+
+        <td>NIEVES</td>
+          <td>Légendaire</td>
+          <td><b>? :</b>?</td>
+          <td>Normal, Infinité</td>
+    </tr>
 
         <tr>
           <td>FINNY</td>
           <td>Mythique</td>
-          <td><b>Au-delà de l'infinité:</b>Tout ant que vous êtes Immuable et au niveau maximum, vous pouvez équiper 2 objets de rareté infinité. Éliminer d'autres Immuables augmente le niveau de cet esprit au maximum.</td>
-          <td>Normal, Infinité</td>
+          <td><b>Au-delà de l'infinité :</b>Tant que vous êtes Immuable et au niveau maximum, vous pouvez équiper 2 objets de rareté infinité. Éliminer d'autres Immuables augmente le niveau de cet esprit au maximum.</td>
+          <td>Normal</td>
         </tr>
+
+      <tr>
+          <td>GLITCH</td>
+          <td>Mythique</td>
+          <td><b>? :</b>?</td>
+          <td>Normal</td>
+      </tr>
 
       </tbody>
 
@@ -1102,6 +1129,12 @@ SITE FONCTIONNEL
           <td>INFINITÉ</td>
           <td>Apparence bleue et rose</td>
           <td>Dans les points d'intérêts de l'infinité, vous obtenez passivement de la poussière spirituelle toutes les quelques secondes.</td>
+        </tr>
+
+        <tr>
+          <td>GELÉ</td>
+          <td>Apparence bleue</td>
+          <td>?</td>
         </tr>
 
         <tr>
@@ -1219,6 +1252,15 @@ const spirits = [
   },
 
   {
+    name: "PEPP",
+    rarity: "Rare",
+    variants: [
+      ["Normal", "images/pepp_basic.webp"],
+      ["Infinité", "images/pepp_infinite.webp"]
+    ]
+  },
+
+  {
     name: "BURDIES",
     rarity: "Épique",
     variants: [
@@ -1246,6 +1288,15 @@ const spirits = [
   },
 
   {
+    name: "POMPOM",
+    rarity: "Épique",
+    variants: [
+      ["Normal", "images/chiri_basic.webp"],
+      ["Infinité", "images/chiri_infinite.webp"]
+    ]
+  },
+
+  {
     name: "ROUBLARDE",
     rarity: "Légendaire",
     variants: [
@@ -1268,8 +1319,17 @@ const spirits = [
     rarity: "Légendaire",
     variants: [
       ["Normal", "images/nox_basic.webp"],
-      ["Infinité", "images/nox_infinite.webp"],
+      ["Gelé", "images/nox_frozen.webp"],
       ["Réquiem", "images/nox_outoftime.webp"]
+    ]
+  },
+
+  {
+    name: "NIEVES",
+    rarity: "Légendaire",
+    variants: [
+      ["Normal", "images/snowbud_basic.webp"],
+      ["Infinité", "images/snowbud_infinite.webp"]
     ]
   },
 
@@ -1277,8 +1337,16 @@ const spirits = [
     name: "FINNY",
     rarity: "Mythique",
     variants: [
-      ["Normal", "images/fin_basic.webp"],
-      ["Infinité", "images/fin_infinite.webp"]
+      ["Normal", "images/fin_basic.webp"]
+    ]
+  },
+
+  {
+    name: "GLITCH",
+    rarity: "Mythique",
+    variants: [
+      ["Normal", "images/glitch_basic.webp"],
+      ["Infinité", "images/glitch_infinite.webp"]
     ]
   },
 
