@@ -1079,14 +1079,14 @@ SITE FONCTIONNEL
           <td>FINNY</td>
           <td>Mythique</td>
           <td><b>Au-delà de l'infinité :</b>Tant que vous êtes Immuable et au niveau maximum, vous pouvez équiper 2 objets de rareté infinité. Éliminer d'autres Immuables augmente le niveau de cet esprit au maximum.</td>
-          <td>Normal</td>
+          <td>Normal, Infinité</td>
         </tr>
 
       <tr>
           <td>GLITCH</td>
           <td>Mythique</td>
           <td><b>Erreur 404 :</b>À chaque gain de niveau, un objet aléatoire de l'inventaire du joueur est amélioré !</td>
-          <td>Normal</td>
+          <td>Normal, Infinité</td>
       </tr>
 
       </tbody>
@@ -1229,7 +1229,8 @@ const spirits = [
     rarity: "Rare",
     variants: [
       ["Normal", "images/fixem_basic.webp"],
-      ["Infinité", "images/fixem_infinite.webp"]
+      ["Infinité", "images/fixem_infinite.webp"],
+      ["Gelé", "images/fixem_frozen.webp"]
     ]
   },
 
@@ -1238,7 +1239,8 @@ const spirits = [
     rarity: "Rare",
     variants: [
       ["Normal", "images/stitchup_basic.webp"],
-      ["Infinité", "images/stitchup_infinite.webp"]
+      ["Infinité", "images/stitchup_infinite.webp"],
+      ["Gelé", "images/stitchup_frozen.webp"]
     ]
   },
 
@@ -1247,7 +1249,8 @@ const spirits = [
     rarity: "Rare",
     variants: [
       ["Normal", "images/specks_basic.webp"],
-      ["Infinité", "images/specks_infinite.webp"]
+      ["Infinité", "images/specks_infinite.webp"],
+      ["Gelé", "images/specks_frozen.webp"]
     ]
   },
 
@@ -1256,7 +1259,8 @@ const spirits = [
     rarity: "Rare",
     variants: [
       ["Normal", "images/pepp_basic.webp"],
-      ["Infinité", "images/pepp_infinite.webp"]
+      ["Infinité", "images/pepp_infinite.webp"],
+      ["Gelé", "images/pepp_frozen.webp"]
     ]
   },
 
@@ -1265,7 +1269,8 @@ const spirits = [
     rarity: "Épique",
     variants: [
       ["Normal", "images/burdie_basic.webp"],
-      ["Infinité", "images/burdie_infinite.webp"]
+      ["Infinité", "images/burdie_infinite.webp"],
+      ["Gelé", "images/burdie_frozen.webp"]
     ]
   },
 
@@ -1274,7 +1279,8 @@ const spirits = [
     rarity: "Épique",
     variants: [
       ["Normal", "images/durrry_basic.webp"],
-      ["Infinité", "images/durrry_infinite.webp"]
+      ["Infinité", "images/durrry_infinite.webp"],
+      ["Gelé", "images/durrry_frozen.webp"]
     ]
   },
 
@@ -1283,7 +1289,8 @@ const spirits = [
     rarity: "Épique",
     variants: [
       ["Normal", "images/maddival_basic.webp"],
-      ["Infinité", "images/maddival_infinite.webp"]
+      ["Infinité", "images/maddival_infinite.webp"],
+      ["Gelé", "images/maddival_frozen.webp"]
     ]
   },
 
@@ -1292,7 +1299,8 @@ const spirits = [
     rarity: "Épique",
     variants: [
       ["Normal", "images/chiri_basic.webp"],
-      ["Infinité", "images/chiri_infinite.webp"]
+      ["Infinité", "images/chiri_infinite.webp"],
+      ["Gelé", "images/chiri_frozen.webp"]
     ]
   },
 
@@ -1301,7 +1309,8 @@ const spirits = [
     rarity: "Légendaire",
     variants: [
       ["Normal", "images/dirk_basic.webp"],
-      ["Infinité", "images/dirk_infinite.webp"]
+      ["Infinité", "images/dirk_infinite.webp"],
+      ["Gelé", "images/dirk_frozen.webp"]
     ]
   },
 
@@ -1310,7 +1319,8 @@ const spirits = [
     rarity: "Légendaire",
     variants: [
       ["Normal", "images/cammo_basic.webp"],
-      ["Infinité", "images/cammo_infinite.webp"]
+      ["Infinité", "images/cammo_infinite.webp"],
+      ["Gelé", "images/cammo_frozen.webp"]
     ]
   },
 
@@ -1329,7 +1339,8 @@ const spirits = [
     rarity: "Légendaire",
     variants: [
       ["Normal", "images/snowbud_basic.webp"],
-      ["Infinité", "images/snowbud_infinite.webp"]
+      ["Infinité", "images/snowbud_infinite.webp"],
+      ["Gelé", "images/snowbud_frozen.webp"]
     ]
   },
 
@@ -1337,7 +1348,8 @@ const spirits = [
     name: "FINNY",
     rarity: "Mythique",
     variants: [
-      ["Normal", "images/fin_basic.webp"]
+      ["Normal", "images/fin_basic.webp"],
+      ["Infinité", "images/fin_infinite.webp"]
     ]
   },
 
@@ -1346,7 +1358,8 @@ const spirits = [
     rarity: "Mythique",
     variants: [
       ["Normal", "images/glitch_basic.webp"],
-      ["Infinité", "images/glitch_infinite.webp"]
+      ["Infinité", "images/glitch_infinite.webp"],
+      ["Gelé", "images/glitch_frozen.webp"]
     ]
   },
 
@@ -1385,15 +1398,15 @@ const oldSpirits = [
   },
 
   {
-    name: "PEELY",
+    name: "FANTÔME",
     rarity: "Épique",
-    capacity: "<b>Venez me chercher :</b>Plus tard",
+    capacity: "<b>Recharge fantôme:</b>Confère l'effet Camouflage pendant une certaine durée après un rechargement. Augmente la durée à chaque gain de niveau !",
     variants: [
-      ["Normal", "Oldimages/peely_basic.webp"],
-      ["Or", "Oldimages/peely_gold.webp"],
-      ["Gélifié", "Oldimages/peely_candy.webp"],
-      ["Galaxie", "Oldimages/peely_galaxy.webp"],
-      ["Holographique", "Oldimages/peely_holo.webp"]
+      ["Normal", "Oldimages/ghost_basic.webp"],
+      ["Or", "Oldimages/ghost_gold.webp"],
+      ["Gélifié", "Oldimages/ghost_candy.webp"],
+      ["Galaxie", "Oldimages/ghost_galaxy.webp"],
+      ["Holographique", "Oldimages/ghost_holo.webp"]
     ]
   },
 
@@ -1411,15 +1424,15 @@ const oldSpirits = [
   },
 
   {
-    name: "FANTÔME",
+    name: "PEELY",
     rarity: "Légendaire",
-    capacity: "<b>Recharge fantôme:</b>Confère l'effet Camouflage pendant une certaine durée après un rechargement. Augmente la durée à chaque gain de niveau !",
+    capacity: "<b>Venez me chercher :</b>Plus tard",
     variants: [
-      ["Normal", "Oldimages/ghost_basic.webp"],
-      ["Or", "Oldimages/ghost_gold.webp"],
-      ["Gélifié", "Oldimages/ghost_candy.webp"],
-      ["Galaxie", "Oldimages/ghost_galaxy.webp"],
-      ["Holographique", "Oldimages/ghost_holo.webp"]
+      ["Normal", "Oldimages/peely_basic.webp"],
+      ["Or", "Oldimages/peely_gold.webp"],
+      ["Gélifié", "Oldimages/peely_candy.webp"],
+      ["Galaxie", "Oldimages/peely_galaxy.webp"],
+      ["Holographique", "Oldimages/peely_holo.webp"]
     ]
   },
 
